@@ -91,6 +91,7 @@ python3 bfp.py cleanup --generic                         # everything filed unde
 python3 bfp.py cleanup --not-for "P1S 0.4"               # presets for other printers only
 python3 bfp.py cleanup --vendor eSUN --list-file cleanup.md
 python3 bfp.py cleanup --generic --delete-local --dry-run
+python3 bfp.py cleanup --merge-brands --dry-run          # "eSUN 3D" → "eSUN", "Tinmorry" → "TINMORRY"
 ```
 
 | Option | Meaning |
@@ -102,6 +103,7 @@ python3 bfp.py cleanup --generic --delete-local --dry-run
 | `--not-for PRINTER` | only presets that certainly do not apply to this printer |
 | `--delete-local` | delete the selected local presets (backup first) |
 | `--list-file FILE` | write a Markdown checklist for deleting in Bambu Studio |
+| `--merge-brands` | merge brands spelled differently (see [[Cloud Sync and Cleanup]]) |
 
 plus `--data-dir`, `--user`, `--backup-dir`, `--dry-run`, `--yes`, `--force` as for `install`.
 Listing works while Bambu Studio is open; deleting does not. Cloud presets are never deleted locally,

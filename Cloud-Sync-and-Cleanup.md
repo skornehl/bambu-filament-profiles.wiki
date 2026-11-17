@@ -35,6 +35,37 @@ A clean way to move to brand-sorted presets:
 
 Presets for other printers can be found the same way with `--not-for "P1S 0.4"`.
 
+## Brands under several spellings
+
+Bambu Studio lists a brand once per spelling of `filament_vendor`. So a standalone "eSUN 3D" preset shows up next
+to Bambu Studio's own "eSUN" filaments, and presets made elsewhere add variants like "Tinmorry" next to "TINMORRY".
+`cleanup` lists such brands, and `cleanup --merge-brands` (or *Merge spellings…* in the [[Companion App]]) merges
+them, with a dry run, a confirmation and a backup:
+
+```bash
+python3 bfp.py cleanup --merge-brands --dry-run
+python3 bfp.py cleanup --merge-brands --list-file old-spellings.md
+```
+
+**Which spelling is kept:** the one Bambu Studio uses for its own filaments, otherwise the catalog's, otherwise the
+one most of your presets use. In the app you can pick another one.
+
+**What happens to a preset:** its brand changes, and if its name starts with the old spelling, the name too
+("eSUN 3D PETG @…" → "eSUN PETG @…").
+
+| Preset | What the tool does |
+|---|---|
+| local | renamed in place |
+| cloud, name changes | a new copy under the new name is written (uploaded as new on the next sync); delete the old one in *Batch Preset Management* with the checklist |
+| cloud, name stays (or only its upper/lower case changes) | updated in place, the cloud link is kept |
+| new name already taken | skipped (names are compared ignoring upper/lower case, as on Windows) |
+
+Only standalone presets carry their own brand. Presets that inherit from a Generic or Bambu profile show up under
+their parent and are not changed; delete and re-install them instead (see above).
+
+The catalog itself always uses Bambu Studio's spelling for brands Bambu Studio ships filaments for, so new installs
+land under the same name. Run the merge on every computer whose Bambu Studio has local presets of its own.
+
 ## Backups
 
 Before every write (install or delete) the tool zips the whole filament folder of the selected user into

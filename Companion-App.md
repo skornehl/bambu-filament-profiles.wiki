@@ -66,6 +66,9 @@ determined are left out to be safe).
 - **Delete local…** deletes the ticked *local* presets (with a backup first). Cloud presets are skipped.
 - **Download list for Bambu Studio** saves a Markdown checklist of the ticked presets for deleting them in
   Bambu Studio itself (see [[Cloud Sync and Cleanup]]).
+- **Merge spellings…** appears when Bambu Studio would list a brand more than once ("eSUN 3D" next to "eSUN").
+  Pick the spelling to keep per brand, check the preview and merge; see
+  [[Cloud Sync and Cleanup#brands-under-several-spellings]].
 
 ## Security
 

@@ -93,6 +93,10 @@ wins and nothing is guessed:
 - Implausible values are dropped with a warning: density outside 0.5–3.5 g/cm³, flow ratio outside 0.7–1.3, fans
   outside 0–100 %, retraction length outside 0–10 mm, retraction speed outside 1–100 mm/s, reversed ranges.
 
+**Brands.** If Bambu Studio ships filaments of a brand itself, the catalog uses Bambu Studio's spelling ("eSUN 3D"
+from the Open Filament Database becomes "eSUN"); otherwise the spelling of the first source that has the brand,
+usually the Open Filament Database.
+
 **Names.** `<Brand> <Product> @Bambu Lab P1S 0.4 nozzle`. A product name without a material gets one ("Silk" →
 "PLA Silk"). Names must work as file names because Bambu Studio stores presets as `<name>.json`: `/` becomes `-`,
 quotes, `|`, `:` and similar characters are removed, `@` becomes "at". Duplicates get " (2)", " (3)" ….

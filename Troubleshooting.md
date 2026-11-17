@@ -32,6 +32,12 @@ Overwriting keeps the preset's cloud link.
 It was imported from a slim catalog file (which inherits from a Generic profile) instead of being installed. Use
 `install`, or `export` and import the exported files. See [[Bambu Studio Internals]].
 
+### A brand shows up twice in Bambu Studio
+
+Bambu Studio lists every spelling of a brand separately ("eSUN" and "eSUN 3D", "TINMORRY" and "Tinmorry"). Run
+`python3 bfp.py cleanup --merge-brands --dry-run` or use *Merge spellings…* in the app; see
+[[Cloud Sync and Cleanup#brands-under-several-spellings]].
+
 ### A deleted profile came back
 
 It was synced with the cloud. Delete it in Bambu Studio under *File → Batch Preset Management*.
